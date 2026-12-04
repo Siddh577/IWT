@@ -1,0 +1,282 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CSS Transformations and Animations</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        @page {
+            size: A4;
+            margin: 10mm;
+        }
+
+        body {
+            margin: 0;
+            padding: 15px;
+            font-family: Arial, sans-serif;
+            background-color: #eaf2ff;
+            color: #243047;
+        }
+
+        .page {
+            max-width: 750px;
+            margin: auto;
+            padding: 18px;
+            background-color: #ffffff;
+            border: 2px solid #b8ccec;
+            border-radius: 12px;
+        }
+
+        header {
+            text-align: center;
+            padding: 14px;
+            color: white;
+            background-color: #263e70;
+            border-radius: 9px;
+            margin-bottom: 14px;
+        }
+
+        header h1 {
+            margin: 0 0 7px;
+            font-size: 23px;
+        }
+
+        header p {
+            margin: 0;
+            font-size: 13px;
+        }
+
+        h2 {
+            color: #263e70;
+            font-size: 17px;
+            margin: 13px 0 8px;
+        }
+
+        .intro {
+            background-color: #edf4ff;
+            padding: 10px;
+            border-left: 4px solid #4778c7;
+            border-radius: 5px;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .card-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-top: 12px;
+        }
+
+        .card {
+            background-color: #f1f5ff;
+            padding: 12px;
+            text-align: center;
+            border: 1px solid #c6d5f0;
+            border-radius: 9px;
+            transition: transform 0.4s, box-shadow 0.4s;
+        }
+
+        .card:hover {
+            transform: translateY(-6px) scale(1.02);
+            box-shadow: 0 5px 12px #9aafd0;
+        }
+
+        .card img {
+            width: 100%;
+            height: 105px;
+            object-fit: cover;
+            border-radius: 7px;
+            transition: transform 0.5s;
+        }
+
+        .card img:hover {
+            transform: scale(1.08) rotate(2deg);
+        }
+
+        .card h3 {
+            color: #263e70;
+            font-size: 15px;
+            margin: 9px 0 5px;
+        }
+
+        .card p {
+            font-size: 12px;
+            line-height: 1.4;
+            margin: 0;
+        }
+
+        button {
+            margin-top: 9px;
+            padding: 7px 15px;
+            border: none;
+            border-radius: 5px;
+            background-color: #315da8;
+            color: white;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.3s;
+        }
+
+        button:hover {
+            background-color: #172f5b;
+            transform: scale(1.1);
+        }
+
+        .animation-section {
+            margin-top: 14px;
+            padding: 12px;
+            text-align: center;
+            background-color: #e8f0ff;
+            border-radius: 8px;
+        }
+
+        .moving-box {
+            display: inline-block;
+            padding: 10px 18px;
+            margin: 8px;
+            color: white;
+            background-color: #4778c7;
+            border-radius: 7px;
+            animation: moveBox 3s infinite alternate ease-in-out;
+        }
+
+        @keyframes moveBox {
+            from {
+                transform: translateX(-35px) rotate(0deg);
+                background-color: #4778c7;
+            }
+            to {
+                transform: translateX(35px) rotate(8deg);
+                background-color: #263e70;
+            }
+        }
+
+        .features {
+            background-color: #f1f5ff;
+            padding: 11px 15px;
+            border-radius: 8px;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        footer {
+            margin-top: 14px;
+            padding: 9px;
+            text-align: center;
+            color: white;
+            background-color: #263e70;
+            border-radius: 7px;
+            font-size: 12px;
+        }
+
+        @media print {
+            body {
+                padding: 0;
+                background-color: white;
+            }
+
+            .page {
+                border: none;
+                padding: 5px;
+                max-width: 100%;
+            }
+
+            .card:hover,
+            .card img:hover,
+            button:hover {
+                transform: none;
+                box-shadow: none;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .card-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="page">
+
+    <header>
+        <h1>CSS Transforms & Animations</h1>
+        <p>Experiment 33–34 | CO4</p>
+    </header>
+
+    <h2>Introduction</h2>
+
+    <div class="intro">
+        CSS transforms, transitions and animations make webpages
+        interactive and attractive. They allow elements to move,
+        rotate, resize and change their appearance smoothly.
+    </div>
+
+    <h2>Interactive Image and Card Effects</h2>
+
+    <div class="card-container">
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=500"
+                 alt="Mountain landscape">
+            <h3>Image Transform</h3>
+            <p>Hover over the image to see scaling and rotation effects.</p>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=500"
+                 alt="Night sky">
+            <h3>Card Transition</h3>
+            <p>Move the pointer over the card to see smooth movement.</p>
+        </div>
+
+    </div>
+
+    <h2>Button Transition</h2>
+
+    <div class="intro">
+        <p>Hover over the button to change its colour and size.</p>
+        <button>Explore More</button>
+    </div>
+
+    <h2>Keyframe Animation</h2>
+
+    <div class="animation-section">
+        <p style="font-size:13px;">The box moves and changes colour automatically.</p>
+        <div class="moving-box">Animated Box</div>
+    </div>
+
+    <h2>CSS Properties Used</h2>
+
+    <div class="features">
+        <ul>
+            <li><b>transform:</b> Moves, rotates and scales elements.</li>
+            <li><b>transition:</b> Creates smooth changes between styles.</li>
+            <li><b>@keyframes:</b> Defines animation stages.</li>
+            <li><b>animation:</b> Applies animations to elements.</li>
+            <li><b>:hover:</b> Applies effects when the pointer moves over an element.</li>
+        </ul>
+    </div>
+
+    <h2>Conclusion</h2>
+
+    <div class="intro">
+        CSS transforms, transitions and keyframe animations improve
+        webpage appearance and user interaction. They create smooth
+        visual effects without requiring JavaScript.
+    </div>
+
+    <footer>
+        CSS Practical | Experiment 33–34 | CO4
+    </footer>
+
+</div>
+
+</body>
+</html>

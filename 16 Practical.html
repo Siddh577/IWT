@@ -1,0 +1,272 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Pseudo Classes and Elements</title>
+
+    <style>
+        @page {
+            size: A4;
+            margin: 10mm;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #eff6ff;
+            color: #333;
+            margin: 0;
+            padding: 10px;
+        }
+
+        .page {
+            min-height: 277mm;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background: #1e3a8a;
+            color: white;
+            text-align: center;
+            padding: 18px;
+            border-radius: 10px;
+        }
+
+        header h1 {
+            margin: 5px;
+            font-size: 27px;
+        }
+
+        header p {
+            margin: 6px;
+            font-size: 14px;
+        }
+
+        .container {
+            flex: 1;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: repeat(3, 1fr);
+            gap: 14px;
+            margin-top: 15px;
+        }
+
+        .box {
+            background: white;
+            border: 2px solid #bfdbfe;
+            border-radius: 9px;
+            padding: 15px;
+        }
+
+        h2 {
+            color: #1e40af;
+            font-size: 19px;
+            margin: 5px 0 12px;
+        }
+
+        p {
+            font-size: 14px;
+            line-height: 1.6;
+            color: #555;
+        }
+
+        /* Hover Pseudo-class */
+        .hover-btn {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .hover-btn:hover {
+            background: #15803d;
+        }
+
+        /* First-child Pseudo-class */
+        .items p:first-child {
+            color: #dc2626;
+            font-weight: bold;
+        }
+
+        /* Focus Pseudo-class */
+        input {
+            padding: 9px;
+            border: 2px solid #cbd5e1;
+            border-radius: 5px;
+            width: 100%;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #2563eb;
+            background: #eff6ff;
+        }
+
+        /* Before Pseudo-element */
+        .before::before {
+            content: "★ ";
+            color: #eab308;
+        }
+
+        /* After Pseudo-element */
+        .after::after {
+            content: " ✓";
+            color: #16a34a;
+            font-weight: bold;
+        }
+
+        .special {
+            background: #eff6ff;
+            border-left: 4px solid #2563eb;
+            padding: 10px;
+            margin-top: 10px;
+        }
+
+        footer {
+            background: #172554;
+            color: white;
+            text-align: center;
+            padding: 13px;
+            margin-top: 15px;
+            border-radius: 8px;
+        }
+
+        footer p {
+            color: white;
+            margin: 4px;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media print {
+            html, body {
+                margin: 0;
+                padding: 0;
+                background: white;
+            }
+
+            .page {
+                height: 277mm;
+                min-height: 277mm;
+            }
+
+            * {
+                print-color-adjust: exact;
+                -webkit-print-color-adjust: exact;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="page">
+
+    <header>
+        <h1>PSEUDO-CLASSES & ELEMENTS</h1>
+        <p>Demonstration of CSS Interactive Selectors</p>
+    </header>
+
+    <div class="container">
+
+        <div class="box">
+            <h2>Hover Pseudo-Class</h2>
+            <p>
+                The :hover selector applies styles when
+                the mouse pointer moves over an element.
+            </p>
+            <button class="hover-btn">Hover Over Me</button>
+            <p class="special">
+                The button changes its background color
+                when hovered.
+            </p>
+        </div>
+
+        <div class="box">
+            <h2>First-Child Pseudo-Class</h2>
+            <p>
+                The :first-child selector targets the
+                first child element of its parent.
+            </p>
+            <div class="items">
+                <p>First Item - Highlighted</p>
+                <p>Second Item</p>
+                <p>Third Item</p>
+            </div>
+        </div>
+
+        <div class="box">
+            <h2>Focus Pseudo-Class</h2>
+            <p>
+                The :focus selector applies styles when
+                an input field becomes active.
+            </p>
+            <input type="text" placeholder="Enter your name">
+            <p class="special">
+                Click inside the input field to see
+                the border and background change.
+            </p>
+        </div>
+
+        <div class="box">
+            <h2>Before Pseudo-Element</h2>
+            <p>
+                The ::before pseudo-element inserts
+                decorative content before an element's text.
+            </p>
+            <p class="before">CSS Styling</p>
+            <p class="before">Web Development</p>
+            <p class="special">
+                A star symbol is inserted without
+                modifying the HTML text.
+            </p>
+        </div>
+
+        <div class="box">
+            <h2>After Pseudo-Element</h2>
+            <p>
+                The ::after pseudo-element inserts
+                decorative content after an element's text.
+            </p>
+            <p class="after">Task Completed</p>
+            <p class="after">Design Approved</p>
+            <p class="special">
+                A check symbol is automatically added
+                after each paragraph.
+            </p>
+        </div>
+
+        <div class="box">
+            <h2>CSS Applications</h2>
+            <p>
+                Pseudo-classes style elements based on
+                their state or position.
+            </p>
+            <p>
+                Pseudo-elements style specific parts
+                of elements or insert generated content.
+            </p>
+            <p class="special">
+                These selectors improve webpage
+                appearance and interactivity.
+            </p>
+        </div>
+
+    </div>
+
+    
+
+</div>
+
+</body>
+</html>
