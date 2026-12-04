@@ -1,0 +1,176 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>College Student Portal</title>
+</head>
+
+<body style="background-color: #EAF2F8; color: #17202A;">
+
+    <h1 align="center" style="background-color: #154360; color: white;">
+        Chitkara University
+    </h1>
+    <hr>
+
+    <h2 align="center" style="color: #1F618D;">
+        College Student Portal
+    </h2>
+
+    <p align="center" style="color: #566573;">
+        Welcome to your student dashboard
+    </p>
+    <hr>
+
+    <table border="1" width="100%" cellpadding="10"
+           style="background-color: white;">
+
+        <tr>
+            <td colspan="2" align="center"
+                style="background-color: #D6EAF8;">
+                
+                    <a href="#home" style="color: #154360;">Home</a> |
+                    <a href="#profile" style="color: #154360;">Profile</a> |
+                    <a href="#registration" style="color: #154360;">Registration</a> |
+                    <a href="#feedback" style="color: #154360;">Feedback</a>
+                
+            </td>
+        </tr>
+
+        <tr id="home">
+            <td colspan="2" style="background-color: #EBF5FB;">
+                
+                    <h2 style="color: #21618C;">Home</h2>
+
+                    <p style="color: #2C3E50;">
+                        Welcome to the College Student Portal.
+                        Students can explore courses, view profile
+                        information, register for courses, and
+                        share their feedback.
+                    </p>
+
+                    <button type="button"
+                            style="background-color: #2874A6; color: white;">
+                        Explore Courses
+                    </button>
+                
+            </td>
+        </tr>
+
+        <tr>
+            <td width="50%" valign="top" id="profile"
+                style="background-color: #FDFEFE;">
+
+                <h2 style="color: #154360;">Siddhant Tanwar</h2>
+
+                <p><b style="color: #1F618D;">Name:</b> Student Name</p>
+                <p><b style="color: #1F618D;">Course:</b> B.E. Computer Science Engineering</p>
+                <p><b style="color: #1F618D;">University:</b> Chitkara University, Punjab</p>
+
+                <button type="button"
+                        style="background-color: #2874A6; color: white;">
+                    View Profile
+                </button>
+
+            </td>
+
+            <td width="50%" valign="top" id="registration"
+                style="background-color: #F4F9FD;">
+
+                <h2 style="color: #154360;">Student Registration Form</h2>
+
+                <form>
+
+                    <label for="name">Full Name:</label><br>
+                    <input type="text" id="name" name="name" required>
+                    <br><br>
+
+                    <label for="email">Email Address:</label><br>
+                    <input type="email" id="email" name="email" required>
+                    <br><br>
+
+                    <label for="course">Select Course:</label><br>
+
+                    <select id="course" name="course" required>
+                        <option value="">Choose a course</option>
+                        <option value="c">C Programming</option>
+                        <option value="web">Web Development</option>
+                        <option value="maths">Engineering Mathematics</option>
+                    </select>
+
+                    <br><br>
+
+                    <button type="submit"
+                            style="background-color: #239B56; color: white;">
+                        Submit Registration
+                    </button>
+
+                    <button type="reset"
+                            style="background-color: #C0392B; color: white;">
+                        Clear Form
+                    </button>
+
+                    <p id="registrationMessage"></p>
+
+                </form>
+
+            </td>
+        </tr>
+
+        <tr>
+            <td colspan="2" width="100%" valign="top" id="feedback"
+                style="background-color: #E8F8F5;">
+
+                <table width="100%" cellpadding="10">
+                    <tr>
+                        <td width="35%" valign="top">
+
+                            <h2 style="color: #117864;">Student Feedback</h2>
+
+                            <form>
+                                <label for="rating">Rate Our Portal:</label><br>
+
+                                <select id="rating" name="rating" required>
+                                    <option value="">Select a rating</option>
+                                    <option value="excellent">Excellent</option>
+                                    <option value="good">Good</option>
+                                    <option value="average">Average</option>
+                                    <option value="poor">Needs Improvement</option>
+                                </select>
+
+                                <br><br>
+
+                                <button type="submit"
+                                        style="background-color: #117864; color: white;">
+                                    Submit Feedback
+                                </button>
+
+                            </form>
+
+                        </td>
+
+                        <td width="65%" valign="top">
+
+                            <h2 style="color: #117864;">Your Feedback</h2>
+
+                            <label for="comments">Write your feedback:</label><br>
+
+                            <textarea id="comments" name="comments"
+                                      rows="5" cols="40"
+                                      placeholder="Write your feedback..."
+                                      required></textarea>
+
+                            <p id="feedbackMessage"></p>
+
+                        </td>
+                    </tr>
+                </table>
+
+            </td>
+        </tr>
+
+    </table>
+
+</body>
+</html>
