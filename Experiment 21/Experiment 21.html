@@ -1,0 +1,382 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>College Event Webpage</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 15px;
+    font-family: Arial, sans-serif;
+    background: #dceeff;
+    color: #263238;
+    font-size: 14px;
+}
+
+.container {
+    max-width: 950px;
+    margin: auto;
+    background: white;
+    padding: 15px;
+    border-radius: 8px;
+}
+
+header {
+    background: #173e70;
+    color: white;
+    text-align: center;
+    padding: 15px;
+    border-radius: 6px;
+    margin-bottom: 12px;
+}
+
+header h1 {
+    margin: 0 0 6px;
+    font-size: 25px;
+}
+
+header p {
+    margin: 0;
+}
+
+nav {
+    background: #2864a5;
+    text-align: center;
+    padding: 11px;
+    border-radius: 5px;
+    margin-bottom: 12px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 12px;
+    font-weight: bold;
+}
+
+section {
+    background: #e5edff;
+    border-left: 4px solid #315f9d;
+    border-radius: 6px;
+    padding: 12px;
+    margin-bottom: 11px;
+}
+
+h2 {
+    color: #173e70;
+    font-size: 19px;
+    margin: 0 0 10px;
+}
+
+section p {
+    line-height: 1.45;
+    margin: 5px 0;
+}
+
+.events {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.event-card {
+    background: #ffdfaa;
+    border-radius: 6px;
+    padding: 9px;
+    text-align: center;
+}
+
+.event-card img {
+    width: 100%;
+    height: 125px;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+.event-card h3 {
+    color: #173e70;
+    margin: 8px 0 5px;
+    font-size: 16px;
+}
+
+.event-card p {
+    margin: 5px 0;
+}
+
+.info {
+    background: #ffe2ad;
+    border-left: 4px solid #e5a12c;
+    padding: 10px;
+    border-radius: 6px;
+}
+
+.info ul,
+.testing ul {
+    margin: 5px 0;
+    padding-left: 23px;
+}
+
+li {
+    margin-bottom: 5px;
+    line-height: 1.35;
+}
+
+.testing {
+    background: #d5f4df;
+    border: 1px solid #76b58b;
+    padding: 10px;
+    border-radius: 6px;
+}
+
+.conclusion p {
+    margin: 5px 0 0;
+    line-height: 1.45;
+}
+
+footer {
+    background: #173e70;
+    color: white;
+    text-align: center;
+    padding: 11px;
+    border-radius: 6px;
+    margin-top: 10px;
+    line-height: 1.5;
+}
+
+@media (max-width: 650px) {
+    .events {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 420px) {
+    .events {
+        grid-template-columns: 1fr;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 5px;
+    }
+}
+
+/* A4 PRINT SETTINGS */
+@page {
+    size: A4 portrait;
+    margin: 8mm;
+}
+
+@media print {
+    body {
+        background: white;
+        padding: 0;
+        margin: 0;
+        font-size: 12px;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .container {
+        width: 100%;
+        max-width: none;
+        padding: 7px;
+        margin: 0;
+        border-radius: 0;
+    }
+
+    header {
+        padding: 10px;
+        margin-bottom: 8px;
+    }
+
+    header h1 {
+        font-size: 22px;
+        margin-bottom: 5px;
+    }
+
+    nav {
+        padding: 8px;
+        margin-bottom: 8px;
+    }
+
+    nav a {
+        margin: 0 10px;
+    }
+
+    section {
+        padding: 9px;
+        margin-bottom: 8px;
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    h2 {
+        font-size: 16px;
+        margin-bottom: 7px;
+    }
+
+    section p {
+        line-height: 1.3;
+    }
+
+    .events {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+    }
+
+    .event-card {
+        padding: 7px;
+    }
+
+    .event-card img {
+        height: 95px;
+    }
+
+    .event-card h3 {
+        font-size: 14px;
+        margin: 6px 0 4px;
+    }
+
+    .event-card p {
+        line-height: 1.25;
+    }
+
+    .info,
+    .testing {
+        padding: 8px;
+    }
+
+    ul {
+        margin: 4px 0;
+        padding-left: 20px;
+    }
+
+    li {
+        margin-bottom: 3px;
+        line-height: 1.25;
+    }
+
+    .conclusion p {
+        line-height: 1.3;
+        margin-top: 4px;
+    }
+
+    footer {
+        padding: 8px;
+        margin-top: 7px;
+        line-height: 1.3;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+    <h1>ABC College Fest 2026</h1>
+    <p>Celebrating Creativity, Technology and Talent</p>
+</header>
+
+<nav>
+    <a href="#home">Home</a>
+    <a href="#events">Events</a>
+    <a href="#schedule">Schedule</a>
+    <a href="#testing">Testing</a>
+</nav>
+
+<section id="home">
+    <h2>Welcome to College Fest</h2>
+    <p>ABC College Fest brings students together to participate in cultural, technical and sports activities. The event provides a platform to showcase talent and creativity.</p>
+</section>
+
+<section id="events">
+    <h2>Featured Events</h2>
+
+    <div class="events">
+
+        <div class="event-card">
+            <img src="https://images.unsplash.com/photo-1501386761578-eac5c94b800a?w=500&auto=format&fit=crop&q=75"
+            alt="Music Festival" width="500" height="300" loading="lazy">
+            <h3>Music Festival</h3>
+            <p>Enjoy live performances and cultural activities.</p>
+        </div>
+
+        <div class="event-card">
+            <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=500&auto=format&fit=crop&q=75"
+            alt="Technology Event" width="500" height="300" loading="lazy">
+            <h3>Tech Exhibition</h3>
+            <p>Explore projects, coding and innovation.</p>
+        </div>
+
+        <div class="event-card">
+            <img src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=500&auto=format&fit=crop&q=75"
+            alt="Sports Event" width="500" height="300" loading="lazy">
+            <h3>Sports Competition</h3>
+            <p>Participate in exciting sports activities.</p>
+        </div>
+
+    </div>
+</section>
+
+<section id="schedule">
+    <h2>Event Schedule</h2>
+    <div class="info">
+        <ul>
+            <li><b>Day 1:</b> Opening Ceremony and Music Festival</li>
+            <li><b>Day 2:</b> Technology Exhibition and Coding Events</li>
+            <li><b>Day 3:</b> Sports Competitions and Prize Distribution</li>
+        </ul>
+    </div>
+</section>
+
+<section>
+    <h2>Performance Optimization</h2>
+    <div class="info">
+        <ul>
+            <li>Compressed images to reduce file sizes.</li>
+            <li>Used lazy loading for images.</li>
+            <li>Specified image dimensions to reduce layout shifts.</li>
+            <li>Used efficient CSS Grid and responsive media queries.</li>
+            <li>Removed unnecessary styling and repeated CSS rules.</li>
+            <li>Used optimized image formats and quality settings.</li>
+        </ul>
+    </div>
+</section>
+
+<section id="testing">
+    <h2>Browser and Device Testing</h2>
+    <div class="testing">
+        <ul>
+            <li>Test layout in Chrome, Firefox and Edge.</li>
+            <li>Check navigation links and image loading.</li>
+            <li>Test on desktop, tablet and mobile screen sizes.</li>
+            <li>Inspect alignment and responsiveness.</li>
+            <li>Use Developer Tools to identify layout and loading issues.</li>
+            <li>Verify that images and content fit different screens.</li>
+        </ul>
+    </div>
+</section>
+
+<section class="conclusion">
+    <h2>Conclusion</h2>
+    <p>Cross-browser and responsive testing helps ensure that a college event webpage works correctly on different devices. Image compression, lazy loading and optimized CSS improve loading performance and provide a better user experience.</p>
+</section>
+
+<footer>
+    <b>ABC College Fest 2026</b><br>
+    Experiment 41–44 | CO6
+</footer>
+
+</div>
+
+</body>
+</html>
