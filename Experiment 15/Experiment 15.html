@@ -1,0 +1,371 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Responsive News Portal</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        @page {
+            size: A4;
+            margin: 10mm;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 10px;
+            background: #f1f5f9;
+            color: #333;
+        }
+
+        .page {
+            min-height: 277mm;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background: #1e3a8a;
+            color: white;
+            padding: 16px;
+            text-align: center;
+            border-radius: 8px;
+        }
+
+        header h1 {
+            font-size: 28px;
+            margin: 5px;
+        }
+
+        header p {
+            margin: 5px;
+            font-size: 14px;
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+            background: #172554;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 6px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .breaking {
+            background: #dc2626;
+            color: white;
+            padding: 11px;
+            margin-bottom: 13px;
+            border-radius: 5px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .layout {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 12px;
+            flex: 1;
+            min-height: 0;
+        }
+
+        .news-section {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            min-height: 0;
+        }
+
+        .news-card {
+            background: white;
+            padding: 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .news-card h2 {
+            color: #1e40af;
+            font-size: 18px;
+            margin: 7px 0 10px;
+        }
+
+        .news-card p {
+            font-size: 13px;
+            line-height: 1.6;
+            color: #555;
+            margin: 6px 0;
+        }
+
+        .category {
+            color: #dc2626;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        aside {
+            background: white;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 14px;
+        }
+
+        aside h2 {
+            color: #1e40af;
+            font-size: 18px;
+            border-bottom: 2px solid #2563eb;
+            padding-bottom: 9px;
+            margin: 5px 0 12px;
+        }
+
+        aside p {
+            font-size: 13px;
+            line-height: 1.6;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 12px;
+            margin: 12px 0;
+        }
+
+        .popular {
+            background: #eff6ff;
+            border-left: 3px solid #2563eb;
+            padding: 12px;
+            margin-top: 18px;
+            border-radius: 5px;
+        }
+
+        .popular h3 {
+            color: #1e40af;
+            font-size: 15px;
+            margin: 0 0 10px;
+        }
+
+        .popular p {
+            border: none;
+            padding: 0;
+            margin: 8px 0;
+        }
+
+        footer {
+            background: #172554;
+            color: white;
+            text-align: center;
+            padding: 14px;
+            margin-top: 13px;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        footer p {
+            margin: 6px;
+        }
+
+        /* Tablet Breakpoint */
+        @media (max-width: 768px) {
+            .layout {
+                grid-template-columns: 1fr;
+            }
+
+            nav {
+                gap: 15px;
+            }
+
+            header h1 {
+                font-size: 24px;
+            }
+        }
+
+        /* Mobile Breakpoint */
+        @media (max-width: 480px) {
+            body {
+                padding: 5px;
+            }
+
+            header h1 {
+                font-size: 21px;
+            }
+
+            nav {
+                flex-direction: column;
+                align-items: center;
+                gap: 10px;
+            }
+
+            .news-card {
+                padding: 12px;
+            }
+        }
+
+        /* Print Layout */
+        @media print {
+            html, body {
+                margin: 0;
+                padding: 0;
+                background: white;
+            }
+
+            .page {
+                height: 277mm;
+                min-height: 277mm;
+            }
+
+            .layout {
+                flex: 1;
+                min-height: 0;
+                grid-template-columns: 2fr 1fr;
+            }
+
+            .news-card {
+                flex: 1;
+            }
+
+            * {
+                print-color-adjust: exact;
+                -webkit-print-color-adjust: exact;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="page">
+
+    <header>
+        <h1>DAILY NEWS</h1>
+        <p>Your Source for Latest News and Updates</p>
+    </header>
+
+    <nav>
+        <a href="#">Home</a>
+        <a href="#">National</a>
+        <a href="#">Technology</a>
+        <a href="#">Sports</a>
+        <a href="#">Education</a>
+    </nav>
+
+    <div class="breaking">
+        BREAKING NEWS: Latest Updates from Around the World
+    </div>
+
+    <div class="layout">
+
+        <main class="news-section">
+
+            <div class="news-card">
+                <span class="category">TECHNOLOGY</span>
+                <h2>Technology Is Changing the World</h2>
+                <p>
+                    Modern technology is transforming education,
+                    communication and businesses. Artificial
+                    intelligence is helping people complete tasks
+                    faster and improve productivity.
+                </p>
+                <p>
+                    New digital tools are creating opportunities
+                    in healthcare, science and engineering.
+                </p>
+            </div>
+
+            <div class="news-card">
+                <span class="category">EDUCATION</span>
+                <h2>Digital Learning in Education</h2>
+                <p>
+                    Online learning platforms provide students
+                    with access to educational resources.
+                    Digital classrooms make learning flexible
+                    and accessible.
+                </p>
+                <p>
+                    Students can attend virtual classes,
+                    complete assignments and develop new skills
+                    using modern educational technology.
+                </p>
+            </div>
+
+            <div class="news-card">
+                <span class="category">SPORTS</span>
+                <h2>Sports and Fitness Updates</h2>
+                <p>
+                    Sports encourage teamwork, discipline
+                    and physical fitness. Young athletes
+                    participate in national and international
+                    competitions.
+                </p>
+                <p>
+                    Regular sporting activities promote
+                    healthy habits, confidence and cooperation.
+                </p>
+            </div>
+
+        </main>
+
+        <aside>
+            <h2>Latest Updates</h2>
+
+            <p>
+                <b>National:</b> Important developments
+                and public updates from across the country.
+            </p>
+
+            <p>
+                <b>Technology:</b> New innovations in
+                science, computers and digital technology.
+            </p>
+
+            <p>
+                <b>Education:</b> Updates about schools,
+                universities and learning opportunities.
+            </p>
+
+            <p>
+                <b>Sports:</b> Results, tournaments and
+                highlights from sporting events.
+            </p>
+
+            <p>
+                <b>World:</b> Important international
+                news and global developments.
+            </p>
+
+            <div class="popular">
+                <h3>Popular Topics</h3>
+                <p>• Artificial Intelligence</p>
+                <p>• Digital Education</p>
+                <p>• Science and Innovation</p>
+                <p>• Sports and Fitness</p>
+                <p>• Cybersecurity</p>
+                <p>• Space Exploration</p>
+                <p>• Cloud Computing</p>
+                <p>• Mobile Applications</p>
+            </div>
+        </aside>
+
+    </div>
+
+    <footer>
+        DAILY NEWS | Information for Everyone
+        <p>Stay Informed • Stay Updated</p>
+    </footer>
+
+</div>
+
+</body>
+</html>
