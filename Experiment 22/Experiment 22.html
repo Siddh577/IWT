@@ -1,0 +1,370 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GitHub Pages Deployment</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 15px;
+    font-family: Arial, sans-serif;
+    background: #dceeff;
+    color: #263238;
+    font-size: 16px;
+}
+
+.container {
+    max-width: 950px;
+    margin: auto;
+    padding: 15px;
+    background: white;
+    border-radius: 8px;
+}
+
+header {
+    background: #173e70;
+    color: white;
+    text-align: center;
+    padding: 16px;
+    border-radius: 6px;
+    margin-bottom: 12px;
+}
+
+header h1 {
+    margin: 0 0 7px;
+    font-size: 27px;
+}
+
+header p {
+    margin: 0;
+    font-size: 15px;
+}
+
+nav {
+    background: #2864a5;
+    padding: 12px;
+    text-align: center;
+    border-radius: 5px;
+    margin-bottom: 12px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    margin: 0 12px;
+    font-size: 15px;
+}
+
+section {
+    background: #e5edff;
+    border-left: 4px solid #315f9d;
+    border-radius: 6px;
+    padding: 13px;
+    margin-bottom: 11px;
+}
+
+h2 {
+    color: #173e70;
+    font-size: 21px;
+    margin: 0 0 10px;
+}
+
+p {
+    line-height: 1.45;
+    margin: 6px 0;
+    font-size: 15px;
+}
+
+.steps {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.step-card {
+    background: #ffdfaa;
+    border-radius: 6px;
+    padding: 12px;
+    border-left: 4px solid #e5a12c;
+}
+
+.step-card h3 {
+    color: #173e70;
+    font-size: 18px;
+    margin: 0 0 7px;
+}
+
+.step-card p {
+    font-size: 15px;
+    margin: 5px 0;
+}
+
+.files {
+    background: #d5f4df;
+    border: 1px solid #76b58b;
+    padding: 11px;
+    border-radius: 6px;
+}
+
+.files ul {
+    margin: 6px 0;
+    padding-left: 23px;
+}
+
+li {
+    margin-bottom: 6px;
+    line-height: 1.4;
+    font-size: 15px;
+}
+
+.note {
+    background: #ffe2ad;
+    border-left: 4px solid #e5a12c;
+    padding: 11px;
+    border-radius: 6px;
+}
+
+.conclusion p {
+    line-height: 1.4;
+    font-size: 15px;
+    margin: 4px 0 0;
+}
+
+footer {
+    background: #173e70;
+    color: white;
+    text-align: center;
+    padding: 13px;
+    border-radius: 6px;
+    margin-top: 10px;
+    line-height: 1.5;
+    font-size: 15px;
+}
+
+@media (max-width: 600px) {
+    .steps {
+        grid-template-columns: 1fr;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 5px;
+    }
+}
+
+@page {
+    size: A4 portrait;
+    margin: 8mm;
+}
+
+@media print {
+    body {
+        background: white;
+        padding: 0;
+        margin: 0;
+        font-size: 14px;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .container {
+        width: 100%;
+        max-width: none;
+        padding: 7px;
+        margin: 0;
+    }
+
+    header {
+        padding: 12px;
+        margin-bottom: 8px;
+    }
+
+    header h1 {
+        font-size: 24px;
+    }
+
+    header p {
+        font-size: 14px;
+    }
+
+    nav {
+        padding: 9px;
+        margin-bottom: 8px;
+    }
+
+    nav a {
+        font-size: 14px;
+        margin: 0 10px;
+    }
+
+    section {
+        padding: 10px;
+        margin-bottom: 8px;
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    h2 {
+        font-size: 19px;
+        margin-bottom: 8px;
+    }
+
+    p {
+        font-size: 14px;
+        line-height: 1.35;
+    }
+
+    .steps {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+    }
+
+    .step-card {
+        padding: 9px;
+    }
+
+    .step-card h3 {
+        font-size: 16px;
+    }
+
+    .step-card p {
+        font-size: 14px;
+        line-height: 1.3;
+    }
+
+    .files, .note {
+        padding: 9px;
+    }
+
+    li {
+        font-size: 14px;
+        margin-bottom: 4px;
+        line-height: 1.3;
+    }
+
+    .conclusion {
+        padding: 8px 10px;
+    }
+
+    .conclusion h2 {
+        margin-bottom: 5px;
+    }
+
+    .conclusion p {
+        font-size: 14px;
+        line-height: 1.25;
+        margin: 0;
+    }
+
+    footer {
+        padding: 9px;
+        margin-top: 7px;
+        font-size: 14px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+    <h1>GitHub Pages Deployment</h1>
+    <p>Publishing a Static Website Online</p>
+</header>
+
+<nav>
+    <a href="#home">Home</a>
+    <a href="#repository">Repository</a>
+    <a href="#upload">Upload Files</a>
+    <a href="#deploy">Deployment</a>
+</nav>
+
+<section id="home">
+    <h2>Introduction</h2>
+    <p>GitHub Pages is a hosting service that allows developers to publish static websites directly from a GitHub repository. It supports HTML, CSS and JavaScript files and provides a public website URL.</p>
+</section>
+
+<section id="repository">
+    <h2>Deployment Procedure</h2>
+
+    <div class="steps">
+
+        <div class="step-card">
+            <h3>1. Create Repository</h3>
+            <p>Sign in to GitHub and create a new repository with a suitable name. Choose the required visibility settings.</p>
+        </div>
+
+        <div class="step-card">
+            <h3>2. Prepare Website</h3>
+            <p>Test the website and organize HTML, CSS, images and other required resources in a project folder.</p>
+        </div>
+
+        <div class="step-card" id="upload">
+            <h3>3. Upload Files</h3>
+            <p>Open the repository, select Add File and upload the website files. Ensure index.html is in the root folder.</p>
+        </div>
+
+        <div class="step-card">
+            <h3>4. Configure Pages</h3>
+            <p>Open repository Settings, select Pages and choose the deployment source as Deploy from a branch.</p>
+        </div>
+
+        <div class="step-card" id="deploy">
+            <h3>5. Publish Website</h3>
+            <p>Select the main branch and root folder, then click Save to start the GitHub Pages deployment.</p>
+        </div>
+
+        <div class="step-card">
+            <h3>6. Verify Deployment</h3>
+            <p>Open the generated website URL and check page layout, navigation, images and links.</p>
+        </div>
+
+    </div>
+</section>
+
+<section>
+    <h2>Required Website Files</h2>
+    <div class="files">
+        <ul>
+            <li><b>index.html:</b> Main webpage file.</li>
+            <li><b>style.css:</b> Stylesheet for webpage design.</li>
+            <li><b>images:</b> Folder containing website images.</li>
+            <li><b>assets:</b> Additional fonts and media resources.</li>
+        </ul>
+    </div>
+</section>
+
+<section>
+    <h2>Deployment Verification</h2>
+    <div class="note">
+        <ul>
+            <li>Check that the published website opens successfully.</li>
+            <li>Verify that all HTML and CSS files load correctly.</li>
+            <li>Test navigation links and images.</li>
+            <li>Check the website on different screen sizes.</li>
+            <li>Resolve errors and redeploy updated files.</li>
+        </ul>
+    </div>
+</section>
+
+<section class="conclusion">
+    <h2>Conclusion</h2>
+    <p>GitHub Pages makes static website hosting simple. A repository can be configured to publish website files online and make the website accessible to everyone.</p>
+</section>
+
+
+
+</div>
+
+</body>
+</html>
