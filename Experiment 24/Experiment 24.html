@@ -1,0 +1,544 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>College Tech Fest Mini Project</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 15px;
+    font-family: Arial, sans-serif;
+    background: #dceeff;
+    color: #263238;
+    font-size: 16px;
+}
+
+.main-box {
+    max-width: 1050px;
+    margin: auto;
+    background: white;
+    padding: 15px;
+    border-radius: 8px;
+}
+
+.page {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+header {
+    background: #173e70;
+    color: white;
+    text-align: center;
+    padding: 18px 12px;
+    border-radius: 6px;
+}
+
+header h1 {
+    font-size: 29px;
+    font-weight: bold;
+    margin-bottom: 7px;
+}
+
+header p {
+    margin: 0;
+    font-size: 16px;
+}
+
+.navbar {
+    background: #2864a5;
+    border-radius: 5px;
+    padding: 5px 12px;
+}
+
+.navbar-brand,
+.nav-link {
+    color: white !important;
+    font-weight: bold;
+}
+
+.section-box {
+    background: #e5edff;
+    border-left: 4px solid #315f9d;
+    border-radius: 6px;
+    padding: 12px;
+}
+
+h2 {
+    color: #173e70;
+    font-size: 21px;
+    font-weight: bold;
+    margin-bottom: 9px;
+}
+
+p {
+    font-size: 15px;
+    line-height: 1.4;
+    margin: 5px 0;
+}
+
+.event-card {
+    background: #ffdfaa;
+    border: none;
+    height: 100%;
+}
+
+.event-card img {
+    width: 100%;
+    height: 140px;
+    object-fit: cover;
+}
+
+.event-card .card-body {
+    padding: 10px;
+}
+
+.event-card h5 {
+    color: #173e70;
+    font-size: 17px;
+    font-weight: bold;
+}
+
+.feature-box {
+    background: #d5f4df;
+    border: 1px solid #76b58b;
+    border-radius: 6px;
+    padding: 10px;
+    height: 100%;
+}
+
+.feature-box h5 {
+    color: #173e70;
+    font-size: 17px;
+    font-weight: bold;
+}
+
+.info-box {
+    background: #ffe2ad;
+    border-left: 4px solid #e5a12c;
+    border-radius: 6px;
+    padding: 11px;
+}
+
+.green-box {
+    background: #d5f4df;
+    border: 1px solid #76b58b;
+    border-radius: 6px;
+    padding: 11px;
+}
+
+.process-card {
+    background: #ffdfaa;
+    border-left: 4px solid #e5a12c;
+    border-radius: 6px;
+    padding: 10px;
+    height: 100%;
+}
+
+.process-card h5 {
+    color: #173e70;
+    font-size: 17px;
+    font-weight: bold;
+}
+
+ul {
+    margin: 5px 0;
+    padding-left: 23px;
+}
+
+li {
+    font-size: 15px;
+    line-height: 1.4;
+    margin-bottom: 4px;
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 600px) {
+    body {
+        padding: 5px;
+    }
+
+    .main-box {
+        padding: 8px;
+    }
+
+    header h1 {
+        font-size: 23px;
+    }
+
+    .event-card img {
+        height: 130px;
+    }
+
+    .page {
+        gap: 9px;
+    }
+}
+
+/* A4 PRINT */
+@page {
+    size: A4 portrait;
+    margin: 8mm;
+}
+
+@media print {
+    body {
+        padding: 0;
+        margin: 0;
+        background: white;
+        font-size: 13px;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .main-box {
+        width: 100%;
+        max-width: none;
+        margin: 0;
+        padding: 0;
+        border-radius: 0;
+    }
+
+    .page {
+        height: 281mm;
+        padding: 2mm 1mm;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 0;
+    }
+
+    .page-one {
+        break-after: page;
+        page-break-after: always;
+    }
+
+    .page-two {
+        break-after: auto;
+        page-break-after: auto;
+    }
+
+    header {
+        padding: 11px;
+    }
+
+    header h1 {
+        font-size: 24px;
+    }
+
+    header p {
+        font-size: 13px;
+    }
+
+    .navbar {
+        padding: 4px 9px;
+    }
+
+    .navbar-brand,
+    .nav-link {
+        font-size: 12px;
+    }
+
+    .navbar-toggler {
+        display: none;
+    }
+
+    .navbar-collapse {
+        display: flex !important;
+    }
+
+    .navbar-nav {
+        flex-direction: row;
+        gap: 12px;
+    }
+
+    .section-box {
+        padding: 9px;
+    }
+
+    h2 {
+        font-size: 18px;
+        margin-bottom: 7px;
+    }
+
+    p {
+        font-size: 13px;
+        line-height: 1.3;
+    }
+
+    .event-card img {
+        height: 85px;
+    }
+
+    .event-card .card-body {
+        padding: 7px;
+    }
+
+    .event-card h5,
+    .feature-box h5,
+    .process-card h5 {
+        font-size: 15px;
+        margin-bottom: 4px;
+    }
+
+    .event-card p,
+    .feature-box p,
+    .process-card p {
+        font-size: 12px;
+        line-height: 1.25;
+    }
+
+    .feature-box,
+    .process-card,
+    .info-box,
+    .green-box {
+        padding: 8px;
+    }
+
+    li {
+        font-size: 12px;
+        line-height: 1.3;
+        margin-bottom: 3px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="main-box">
+
+<!-- PAGE 1 -->
+
+<div class="page page-one">
+
+<header>
+    <h1>ABC College Tech Fest 2026</h1>
+    <p>Innovation | Technology | Creativity</p>
+    <p>Explore Ideas, Build Skills and Create the Future</p>
+</header>
+
+<nav class="navbar navbar-expand-lg">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="#home">Tech Fest</a>
+
+        <div class="navbar-collapse">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="#events">Events</a></li>
+                <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
+                <li class="nav-item"><a class="nav-link" href="#technology">Technology</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<section class="section-box" id="home">
+    <h2>Welcome to Tech Fest</h2>
+    <p>ABC College Tech Fest is a platform for students to explore technology, showcase creativity and participate in exciting competitions. The event encourages innovation, teamwork and technical learning.</p>
+    <p>Students can discover new ideas, interact with other participants and develop practical skills through technical activities.</p>
+</section>
+
+<section class="section-box" id="events">
+    <h2>Featured Events</h2>
+
+    <div class="row g-3">
+
+        <div class="col-md-4">
+            <div class="card event-card">
+                <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=500&auto=format&fit=crop&q=75"
+                alt="Coding event" loading="lazy">
+                <div class="card-body">
+                    <h5>Code Challenge</h5>
+                    <p>Test programming skills through coding competitions and problem-solving activities.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card event-card">
+                <img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=500&auto=format&fit=crop&q=75"
+                alt="Robotics event" loading="lazy">
+                <div class="card-body">
+                    <h5>Robotics Exhibition</h5>
+                    <p>Explore innovative projects, automation and modern robotic technology.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card event-card">
+                <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=500&auto=format&fit=crop&q=75"
+                alt="Technology workshop" loading="lazy">
+                <div class="card-body">
+                    <h5>Tech Workshop</h5>
+                    <p>Learn modern technologies through practical sessions and demonstrations.</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section class="section-box" id="features">
+    <h2>Website Features</h2>
+
+    <div class="row g-2">
+
+        <div class="col-md-6">
+            <div class="feature-box">
+                <h5>Responsive Design</h5>
+                <p>Bootstrap Grid and media queries adjust the layout to different screen sizes.</p>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="feature-box">
+                <h5>Easy Navigation</h5>
+                <p>Bootstrap Navbar provides simple and organized navigation across sections.</p>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="feature-box">
+                <h5>Performance</h5>
+                <p>Optimized image URLs and lazy loading help reduce unnecessary loading.</p>
+            </div>
+        </div>
+
+        
+
+    </div>
+</section>
+<br>
+<section class="section-box" id="technology">
+    <h2>Technologies Used</h2>
+
+    <div class="green-box">
+        <ul>
+            <li><b>HTML5:</b> Provides the structure and content of the website.</li>
+            <li><b>CSS3:</b> Controls colours, fonts, spacing and webpage appearance.</li>
+            <li><b>Bootstrap 5:</b> Provides responsive grids, cards, buttons and navigation.</li>
+            <li><b>Media Queries:</b> Adjust the layout for mobile, tablet and desktop screens.</li>
+        </ul>
+    </div>
+</section>
+
+</div>
+
+<!-- PAGE 2 -->
+
+<div class="page page-two">
+
+<section class="section-box">
+    <h2>Development Process</h2>
+
+    <div class="row g-2">
+
+        <div class="col-md-6">
+            <div class="process-card">
+                <h5>1. Planning</h5>
+                <p>Identify the website purpose, audience, required sections and content before development.</p>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="process-card">
+                <h5>2. Designing</h5>
+                <p>Select suitable colours, fonts, navigation structure and responsive page layouts.</p>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="process-card">
+                <h5>3. Development</h5>
+                <p>Create webpage sections using HTML5, CSS3 and Bootstrap components.</p>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="process-card">
+                <h5>4. Implementation</h5>
+                <p>Add images, navigation links, responsive grids and required website resources.</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section class="section-box">
+    <h2>Testing and Quality Assurance</h2>
+
+    <div class="info-box">
+        <ul>
+            <li>Test the website in Chrome, Firefox and Edge.</li>
+            <li>Check desktop, tablet and mobile layouts.</li>
+            <li>Validate HTML5 and CSS3 code.</li>
+            <li>Check navigation links and image loading.</li>
+            <li>Inspect alignment and layout errors using Developer Tools.</li>
+            <li>Verify that buttons and navigation work correctly.</li>
+        </ul>
+    </div>
+</section>
+
+<section class="section-box">
+    <h2>Performance Optimization</h2>
+
+    <div class="green-box">
+        <ul>
+            <li>Use compressed images to reduce file size.</li>
+            <li>Apply lazy loading to images where appropriate.</li>
+            <li>Remove unnecessary CSS rules and repeated styling.</li>
+            <li>Use responsive image dimensions and suitable formats.</li>
+            <li>Minimize unnecessary resources to improve loading speed.</li>
+        </ul>
+    </div>
+</section>
+
+<section class="section-box">
+    <h2>Accessibility and Responsive Design</h2>
+
+    <div class="info-box">
+        <ul>
+            <li>Provide descriptive alt text for meaningful images.</li>
+            <li>Use clear headings and logical content structure.</li>
+            <li>Maintain sufficient colour contrast.</li>
+            <li>Ensure links and controls are keyboard accessible.</li>
+            <li>Use Bootstrap Grid and media queries for different devices.</li>
+            <li>Prevent horizontal overflow on smaller screens.</li>
+        </ul>
+    </div>
+</section>
+
+<section class="section-box">
+    <h2>Deployment and Maintenance</h2>
+
+    <div class="green-box">
+        <p>Upload the completed website files to a GitHub repository. Configure GitHub Pages using the main branch and root folder. Save the settings and open the published URL to verify the website.</p>
+        <ul>
+            <li>Update event details and website content regularly.</li>
+            <li>Check and correct broken navigation links.</li>
+            <li>Validate updated HTML and CSS files.</li>
+            <li>Test new changes on different screen sizes.</li>
+        </ul>
+    </div>
+</section>
+
+</div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
